@@ -4,333 +4,889 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>清水・駿河湾クルーズ 日帰り旅行の見どころ紹介</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
+  
   <style>
     /* --- 基本スタイル --- */
+    :root {
+      --primary-blue: #005f87;
+      --accent-cyan: #00a8e8;
+      --soft-bg: #f0f6fa;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-    body {
-      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-      line-height: 1.7;
-      color: #333333;
-      background-color: #f4f7f9;
-    }
-    a {
-      text-decoration: none;
-      color: inherit;
+
+    html {
+      scroll-behavior: smooth;
     }
 
-    /* --- ヘッダー・ヒーローセクション --- */
+    body {
+      font-family: 'Noto Sans JP', "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      line-height: 1.65;
+      color: var(--text-dark);
+      background-color: var(--soft-bg);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(0, 168, 232, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(0, 95, 135, 0.08) 0px, transparent 50%);
+      overflow-x: hidden;
+    }
+
+    /* --- 上部スクロール進行バー --- */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-cyan), #38bdf8);
+      z-index: 2000;
+      transition: width 0.1s ease-out;
+    }
+
+    /* --- ヒーローセクション (少しコンパクト＆背景ズーム) --- */
     .hero {
-      background: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);
+      position: relative;
       color: #ffffff;
       text-align: center;
-      padding: 60px 20px;
+      padding: 105px 20px 125px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
-    .hero-sub {
-      font-size: 0.95rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      opacity: 0.9;
-      margin-bottom: 8px;
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(10, 25, 47, 0.6), rgba(0, 95, 135, 0.45)), url('images.jpg');
+      background-size: cover;
+      background-position: center;
+      z-index: -2;
+      animation: kenBurns 18s ease-in-out infinite alternate;
     }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.1); }
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1.2px, transparent 1.2px);
+      background-size: 50px 50px;
+      z-index: -1;
+      opacity: 0.35;
+      animation: floatParticles 20s linear infinite;
+    }
+
+    @keyframes floatParticles {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50px); }
+    }
+
     .hero-title {
-      font-size: 2.2rem;
-      font-weight: 700;
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+      font-weight: 800;
       margin-bottom: 12px;
+      letter-spacing: 0.08em;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      animation: heroTextReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
     }
+
     .hero-desc {
-      font-size: 1rem;
-      opacity: 0.95;
+      font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 20px;
+      border-radius: 50px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      animation: heroTextReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+    }
+
+    .scroll-down-indicator {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      opacity: 0;
+      animation: heroTextReveal 1s ease 0.8s forwards, bounceFloat 2.2s ease-in-out infinite 1.8s;
+      cursor: pointer;
+    }
+
+    .scroll-down-line {
+      width: 1.5px;
+      height: 22px;
+      background: linear-gradient(to bottom, #ffffff, transparent);
+      border-radius: 2px;
+    }
+
+    @keyframes heroTextReveal {
+      from { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    @keyframes bounceFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* --- 動く二重の波デザイン（小さめ・低め） --- */
+    .hero-waves {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 26px;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 100%;
+    }
+
+    .wave-back {
+      opacity: 0.55;
+      animation: waveMove 14s linear infinite;
+    }
+
+    .wave-front {
+      animation: waveMove 9s linear infinite reverse;
+    }
+
+    @keyframes waveMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
     /* --- コンテナ --- */
     .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 40px 20px;
+      max-width: 900px;
+      margin: 12px auto 60px;
+      position: relative;
+      z-index: 10;
+      padding: 0 20px;
     }
 
     /* --- セクションタイトル --- */
-    .section-title {
+    .section-header {
       text-align: center;
-      font-size: 1.8rem;
-      color: #0077b6;
-      margin-bottom: 30px;
-      position: relative;
-    }
-    .section-title::after {
-      content: "";
-      display: block;
-      width: 50px;
-      height: 3px;
-      background: #00b4d8;
-      margin: 10px auto 0;
-      border-radius: 2px;
+      margin-bottom: 34px;
     }
 
-    /* --- 旅行のハイライト (カードグリッド) --- */
-    .spots-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 25px;
-      margin-bottom: 50px;
-    }
-    .spot-card {
-      background: #ffffff;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .spot-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-    }
-    .spot-tag {
-      background: #0077b6;
-      color: #ffffff;
-      font-size: 0.8rem;
-      font-weight: bold;
-      padding: 4px 12px;
-      align-self: flex-start;
-      margin: 16px 0 0 16px;
-      border-radius: 20px;
-    }
-    .spot-body {
-      padding: 16px 20px 24px;
-      flex-grow: 1;
-    }
-    .spot-title {
-      font-size: 1.3rem;
-      margin-bottom: 10px;
-      color: #1a1a1a;
-    }
-    .spot-text {
-      font-size: 0.95rem;
-      color: #555555;
-    }
-
-    /* --- スケジュール (タイムライン) --- */
-    .schedule-box {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 30px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-      margin-bottom: 40px;
-    }
-    .timeline {
-      position: relative;
-      margin: 20px auto 0;
-      padding-left: 30px;
-    }
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 7px;
-      top: 5px;
-      bottom: 5px;
-      width: 2px;
-      background: #e0e0e0;
-    }
-    .timeline-item {
-      position: relative;
-      margin-bottom: 24px;
-    }
-    .timeline-item:last-child {
-      margin-bottom: 0;
-    }
-    .timeline-dot {
-      position: absolute;
-      left: -29px;
-      top: 5px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #00b4d8;
-      border: 3px solid #ffffff;
-      box-shadow: 0 0 0 1px #00b4d8;
-    }
-    .timeline-time {
+    .section-subtitle {
+      display: inline-block;
+      font-size: 0.75rem;
       font-weight: 700;
-      color: #0077b6;
-      font-size: 0.95rem;
-      margin-bottom: 2px;
-    }
-    .timeline-content {
-      font-size: 0.95rem;
-    }
-
-    /* --- 旅行概要・インフォメーション --- */
-    .info-box {
-      background: #e8f4f8;
-      border-left: 4px solid #0077b6;
-      padding: 20px;
-      border-radius: 4px;
-      margin-bottom: 40px;
-    }
-    .info-box h3 {
-      font-size: 1.1rem;
-      color: #0077b6;
+      color: var(--primary-blue);
+      background: rgba(0, 168, 232, 0.12);
+      padding: 3px 14px;
+      border-radius: 50px;
+      letter-spacing: 0.1em;
       margin-bottom: 8px;
     }
-    .info-list {
-      list-style: none;
-      font-size: 0.95rem;
+
+    .section-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      color: var(--text-dark);
+      font-weight: 800;
+      letter-spacing: 0.04em;
     }
-    .info-list li {
+
+    .section-line {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-cyan));
+      margin: 10px auto 0;
+      border-radius: 3px;
+    }
+
+    .section-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* --- スポットカードグリッド (2x2) --- */
+    .spots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 700px) {
+      .spots-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    .spot-card {
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      position: relative;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.4s ease;
+    }
+
+    .spot-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .spot-card:hover {
+      transform: translateY(-7px) scale(1.01);
+      box-shadow: 0 18px 36px rgba(0, 95, 135, 0.16);
+    }
+
+    .spot-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.45),
+        transparent
+      );
+      transform: skewX(-25deg);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .spot-card:hover::before {
+      animation: cardShine 0.85s ease;
+    }
+
+    @keyframes cardShine {
+      100% { left: 160%; }
+    }
+
+    /* --- 写真エリア --- */
+    .spot-img-wrap {
+      display: block;
+      width: 100%;
+      height: 185px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .spot-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.32), transparent 50%);
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+    }
+
+    .spot-card:hover .spot-img-wrap::after {
+      opacity: 0.85;
+    }
+
+    .spot-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .spot-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .spot-num {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 28px;
+      height: 28px;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      color: #ffffff;
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 800;
+      font-size: 0.78rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .spot-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      color: var(--primary-blue);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      z-index: 2;
+    }
+
+    .spot-hover-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-cyan));
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .spot-card:hover .spot-hover-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .spot-body {
+      padding: 18px 20px 22px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spot-title {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: color 0.3s ease;
+    }
+
+    .spot-card:hover .spot-title {
+      color: var(--primary-blue);
+    }
+
+    .spot-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f0f9ff;
+      color: var(--accent-cyan);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+
+    .spot-card:hover .spot-arrow {
+      background: var(--accent-cyan);
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    .spot-text {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* --- モーダルポップアップスタイル --- */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      z-index: 1500;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.38);
+      position: relative;
+      animation: modalSpring 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes modalSpring {
+      from { opacity: 0; transform: scale(0.9) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-cyan));
+      color: #ffffff;
+      padding: 11px 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.22);
+      border: none;
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.4);
+      transform: rotate(90deg);
+    }
+
+    .modal-body {
+      padding: 18px 22px 24px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .modal-title-sub {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+
+    .modal-points-box {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border-left: 3.5px solid var(--accent-cyan);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .modal-points-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-blue);
       margin-bottom: 6px;
+    }
+
+    .modal-points-list {
+      list-style: none;
+      font-size: 0.84rem;
+      color: var(--text-dark);
+    }
+
+    .modal-points-list li {
+      margin-bottom: 5px;
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .modal-points-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .modal-points-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: var(--accent-cyan);
+      font-weight: bold;
+    }
+
+    /* --- トップへ戻るボタン --- */
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-cyan));
+      color: #ffffff;
+      border: none;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 95, 135, 0.32);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: all 0.3s ease;
+      z-index: 900;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-3px);
     }
 
     /* --- フッター --- */
     footer {
       text-align: center;
-      padding: 25px 20px;
-      background: #1e293b;
+      padding: 32px 20px;
+      background: linear-gradient(180deg, #0f172a, #020617);
       color: #94a3b8;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
+      line-height: 1.8;
+    }
+
+    footer .company {
+      color: #f8fafc;
+      font-weight: 500;
+      margin-top: 4px;
     }
   </style>
 </head>
 <body>
 
+  <!-- スクロール進行バー -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
   <!-- ヒーローセクション -->
   <header class="hero">
-    <p class="hero-sub">中部コンピュータ・パティシエ専門学校</p>
+    <div class="hero-bg"></div>
+    <div class="hero-particles"></div>
+
     <h1 class="hero-title">清水・駿河湾クルーズ日帰り旅行</h1>
-    <p class="hero-desc">歴史と富士の絶景、海の幸を満喫する静岡・清水の旅</p>
+    <p class="hero-desc">みんなで行った最高の静岡・清水の思い出</p>
+
+    <a href="#spotsSection" class="scroll-down-indicator">
+      <span>見どころを見る</span>
+      <div class="scroll-down-line"></div>
+    </a>
+    
+    <!-- 動く二重の波装飾（小さめ） -->
+    <div class="hero-waves">
+      <svg class="wave wave-back" viewBox="0 0 1440 40" preserveAspectRatio="none">
+        <path fill="rgba(240, 246, 250, 0.55)" d="M0,22 C360,46 720,0 1080,22 C1260,34 1380,26 1440,22 L1440,40 L0,40 Z"></path>
+      </svg>
+      <svg class="wave wave-front" viewBox="0 0 1440 40" preserveAspectRatio="none">
+        <path fill="#f0f6fa" d="M0,24 C320,2 640,42 960,20 C1200,4 1350,26 1440,24 L1440,40 L0,40 Z"></path>
+      </svg>
+    </div>
   </header>
 
-  <div class="container">
-
-    <!-- 基本情報 -->
-    <section class="info-box">
-      <h3>📅 ご旅行概要</h3>
-      <ul class="info-list">
-        <li><strong>日程：</strong>令和8年9月12日（土） 日帰り</li>
-        <li><strong>方面：</strong>静岡県 清水・久能山エリア</li>
-        <li><strong>集合・出発：</strong>学校前 8:45配車 / 9:00出発</li>
-        <li><strong>解散予定：</strong>学校前 19:00着</li>
-      </ul>
-    </section>
+  <div class="container" id="spotsSection">
 
     <!-- 見どころハイライト -->
     <section>
-      <h2 class="section-title">旅のハイライト・見どころ</h2>
+      <div class="section-header">
+        <span class="section-subtitle">旅のハイライト</span>
+        <h2 class="section-title">研修旅行の思い出・訪問スポット</h2>
+        <div class="section-line"></div>
+        <p class="section-hint">※カードをクリックすると詳しい感想と写真が見られます</p>
+      </div>
+
       <div class="spots-grid">
 
-        <!-- スポット 1 -->
-        <article class="spot-card">
-          <span class="spot-tag">グルメ & ショッピング</span>
+        <!-- スポット 1 : エスパルスドリームプラザ -->
+        <article class="spot-card" onclick="openModal('plaza')">
+          <div class="spot-img-wrap">
+            <span class="spot-tag">グルメ & ショッピング</span>
+            <span class="spot-num">01</span>
+            <img src="images (2).jpg" alt="エスパルスドリームプラザの写真">
+            <span class="spot-hover-badge">詳細を見る ＋</span>
+          </div>
           <div class="spot-body">
-            <img src="image1.jpg" alt="Trip Photo" width="350">
-            <h3 class="spot-title">エスパルスドリームプラザ「はとばキッチン」</h3>
+            <h3 class="spot-title">
+              <span>エスパルスドリームプラザ</span>
+              <span class="spot-arrow">→</span>
+            </h3>
             <p class="spot-text">
-              清水港のヨットハーバーを目の前に望む複合商業施設。お昼は旬の地元野菜や新鮮食材をたっぷり使った大人気のビュッフェランチ「はとばキッチン」を堪能します。
+              みんなと一緒に「はとばキッチン」で食べたビュッフェランチが最高でした！新鮮なお寿司や美味しい料理をワイワイ楽しめて、すごくリフレッシュできました。
             </p>
           </div>
         </article>
 
-        <!-- スポット 2 -->
-        <article class="spot-card">
-          <span class="spot-tag">絶景クルーズ</span>
+        <!-- スポット 2 : 駿河湾クルーズ -->
+        <article class="spot-card" onclick="openModal('cruise')">
+          <div class="spot-img-wrap">
+            <span class="spot-tag">絶景クルーズ</span>
+            <span class="spot-num">02</span>
+            <img src="image5jpg.webp" alt="駿河湾クルーズの写真">
+            <span class="spot-hover-badge">詳細を見る ＋</span>
+          </div>
           <div class="spot-body">
-            <h3 class="spot-title">駿河湾クルーズ（清水港）</h3>
+            <h3 class="spot-title">
+              <span>駿河湾クルーズ（清水港）</span>
+              <span class="spot-arrow">→</span>
+            </h3>
             <p class="spot-text">
-              潮風を感じながら約40分間の船旅へ。波穏やかな清水港・駿河湾の船上からは、世界遺産の富士山や美しい海岸線を一望できる特別なパノラマビューが広がります。
+              船の上から感じる潮風がすごく心地よかったです。目の前に広がる青い海と富士山の景色が美しくて、友達とたくさん写真を撮り合いました！
             </p>
           </div>
         </article>
 
-        <!-- スポット 3 -->
-        <article class="spot-card">
-          <span class="spot-tag">世界文化遺産</span>
+        <!-- スポット 3 : 三保の松原 -->
+        <article class="spot-card" onclick="openModal('miho')">
+          <div class="spot-img-wrap">
+            <span class="spot-tag">世界文化遺産</span>
+            <span class="spot-num">03</span>
+            <img src="images2.jpg" alt="三保の松原の写真">
+            <span class="spot-hover-badge">詳細を見る ＋</span>
+          </div>
           <div class="spot-body">
-            <h3 class="spot-title">三保の松原（みほのまつばら）</h3>
+            <h3 class="spot-title">
+              <span>三保の松原</span>
+              <span class="spot-arrow">→</span>
+            </h3>
             <p class="spot-text">
-              約7kmにわたる青い海と緑の松林、そしてその奥にそびえる富士山が織りなす日本屈指の絶景名所。「羽衣伝説」の舞台としても名高く、爽快な散策を楽しめます。
+              緑豊かな松並木と白い砂浜、そしてその向こうに見える富士山の景色が本当にきれいでした。「神の道」を歩きながら自然の空気をたっぷり味わいました。
             </p>
           </div>
         </article>
 
-        <!-- スポット 4 -->
-        <article class="spot-card">
-          <span class="spot-tag">国宝・パワースポット</span>
+        <!-- スポット 4 : 久能山東照宮 -->
+        <article class="spot-card" onclick="openModal('kunozan')">
+          <div class="spot-img-wrap">
+            <span class="spot-tag">国宝・パワースポット</span>
+            <span class="spot-num">04</span>
+            <img src="image4.jpg" alt="久能山東照宮の写真">
+            <span class="spot-hover-badge">詳細を見る ＋</span>
+          </div>
           <div class="spot-body">
-            <h3 class="spot-title">久能山東照宮（くのうざんとうしょうぐう）</h3>
+            <h3 class="spot-title">
+              <span>久能山東照宮</span>
+              <span class="spot-arrow">→</span>
+            </h3>
             <p class="spot-text">
-              天下人・徳川家康公が眠る最初の神社。極彩色の社殿は国宝に指定されています。久能山の麓から駿河湾を背にして参拝する、歴史とパワーあふれる名所です。
+              ロープウェイからの景色が最高だったのと、建物や木彫りの細かい装飾がすごく鮮やかで感動しました。歴史のロマンを感じるステキな場所でした。
             </p>
           </div>
         </article>
 
-      </div>
-    </section>
-
-    <!-- 当日のタイムスケジュール -->
-    <section class="schedule-box">
-      <h2 class="section-title">当日のタイムスケジュール</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">08:45 / 09:00</div>
-          <div class="timeline-content">学校前 配車・出発 🚌（豊川ICより高速道路へ）</div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">11:20 - 12:40</div>
-          <div class="timeline-content">
-            <strong>清水エスパルスドリームプラザ</strong><br>
-            「はとばキッチン」にて美味しいビュッフェランチ（11:40〜）🍽️
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">13:00 - 13:40</div>
-          <div class="timeline-content">
-            <strong>駿河湾クルーズ</strong> 🚢<br>
-            清水港を出航！爽やかな潮風と海の絶景を満喫。
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">14:10 - 14:45</div>
-          <div class="timeline-content">
-            <strong>三保の松原 散策</strong> 🌲<br>
-            白砂青松と富士山のビューポイントを散策。
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">15:00 - 16:20</div>
-          <div class="timeline-content">
-            <strong>久能山東照宮 参拝</strong> ⛩️<br>
-            徳川家康ゆかりの国宝社殿を見学。
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">16:40</div>
-          <div class="timeline-content">久能山ICより帰路へ（途中サービスエリアで休憩）</div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">19:00</div>
-          <div class="timeline-content">学校前 到着・解散 🎉</div>
-        </div>
       </div>
     </section>
 
   </div>
 
+  <!-- トップへ戻るボタン -->
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="トップへ戻る">↑</button>
+
+  <!-- モーダルポップアップ -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span id="modalTag">✨ 特典</span>
+        <button class="modal-close" onclick="closeModalDirect()" aria-label="閉じる">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img src="" alt="詳細写真" class="modal-img" id="modalImg">
+        <h3 class="modal-title-sub" id="modalTitle">タイトル</h3>
+        <p class="modal-desc" id="modalDesc">説明文</p>
+        <div class="modal-points-box">
+          <div class="modal-points-title" id="modalPointsTitle">💡 私のお気に入り・感想</div>
+          <ul class="modal-points-list" id="modalPointsList">
+            <!-- リスト項目はJSで動的に挿入されます -->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <p>※バス走行中は安全のため必ずシートベルトの着用をお願いいたします。</p>
-    <p style="margin-top: 4px;">企画手配：株式会社 第一観光</p>
+    <p class="company">企画手配：株式会社 第一観光</p>
   </footer>
+
+  <script>
+    const modalData = {
+      plaza: {
+        tag: "✨ グルメ & ショッピング",
+        img: "image8jpg.webp",
+        title: "エスパルスドリームプラザ 「はとばキッチン」",
+        desc: "清水港のヨットハーバーを一望できるレストラン。みんなで一緒に色々な料理や新鮮なお寿司を選んで食べたのがとても楽しかったです！",
+        points: [
+          "友達と一緒に食べたビュッフェの料理が全部美味しかったです！",
+          "窓の外のオーシャンビューが綺麗で、すごくリフレッシュできました。",
+          "お寿司や地元グルメを満喫できて大満足でした。"
+        ]
+      },
+      cruise: {
+        tag: "✨ 絶景クルーズ",
+        img: "image9.jpg",
+        title: "駿河湾クルーズ（清水港）",
+        desc: "清水港を出航する約40分間の船旅。甲板で風を感じながら見る景色が最高に気持ちよかったです。",
+        points: [
+          "船の上から見る海の景色がどこまでも広がり、とても開放的でした。",
+          "心地よい潮風を感じながら、友達とたくさんおしゃべりして楽しめました。",
+          "写真映えする景色がたくさんあって、最高の思い出になりました。"
+        ]
+      },
+      miho: {
+        tag: "✨ 世界文化遺産",
+        img: "image.10jpg.jpg",
+        title: "三保の松原",
+        desc: "青い海と緑の松林、そして富士山がきれいな世界遺産の場所。波の音を聴きながら歩くのが心地よかったです。",
+        points: [
+          "天気が良くて、海の向こうに見えた富士山が本当に美しかったです！",
+          "「神の道」の雰囲気も神秘的で、歩いているだけで癒やされました。",
+          "砂浜でクラスメイトと一緒に写真を撮るのが一番楽しかったです。"
+        ]
+      },
+      kunozan: {
+        tag: "✨ 国宝・パワースポット",
+        img: "image11.jpg",
+        title: "久能山東照宮",
+        desc: "徳川家康ゆかりの歴史ある神社。極彩色の建物や、山の上から眺める駿河湾の景色に圧倒されました。",
+        points: [
+          "ロープウェイから眺める海の絶景がすごく綺麗で感動しました！",
+          "建物の細かくて鮮やかな木彫りの装飾がすごく印象に残っています。",
+          "歴史の深さを感じられる素晴らしい場所でした。"
+        ]
+      }
+    };
+
+    function openModal(type) {
+      const data = modalData[type];
+      if (!data) return;
+
+      document.getElementById('modalTag').innerText = data.tag;
+      document.getElementById('modalImg').src = data.img;
+      document.getElementById('modalTitle').innerText = data.title;
+      document.getElementById('modalDesc').innerText = data.desc;
+
+      const listEl = document.getElementById('modalPointsList');
+      listEl.innerHTML = "";
+      data.points.forEach(point => {
+        const li = document.createElement('li');
+        li.innerText = point;
+        listEl.appendChild(li);
+      });
+
+      document.getElementById('modalOverlay').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModalDirect() {
+      document.getElementById('modalOverlay').style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    function closeModal(event) {
+      if (event.target.id === 'modalOverlay') {
+        closeModalDirect();
+      }
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeModalDirect();
+      }
+    });
+
+    window.addEventListener('scroll', function() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+
+      const backToTopBtn = document.getElementById('backToTop');
+      if (scrollTop > 250) {
+        backToTopBtn.classList.add('show');
+      } else {
+        backToTopBtn.classList.remove('show');
+      }
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const cards = document.querySelectorAll('.spot-card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('is-visible');
+          }, index * 110);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    cards.forEach(card => observer.observe(card));
+  </script>
 
 </body>
 </html>
